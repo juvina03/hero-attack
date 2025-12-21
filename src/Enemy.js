@@ -6,28 +6,32 @@ export default class Enemy extends
 
     constructor(scene, x, y, texture, config) {
         super(scene, x, y, texture);
+        // This line is required to make the sprite appear and have physics!
+        scene.add.existing(this);
+        scene.physics.add.existing(this);
+
         this.scene = scene;
-        this.speed = config.speed;
-        this.rotationVal = config.rotation;
+        this.speed = this.speed = config && config.speed ? config.speed : 50;
+        //this.rotationVal = config.rotation;
     }
 
-    spawn(positionX) {
-        this.setPosition(positionX, -10); //------> Nilai positionX akan diatur ketika method ini dipanggil
-
+    spawn(positionX) { // Pass config here instead
+    this.setPosition(positionX, -10);
         this.setActive(true);
-
         this.setVisible(true);
-    }
+        // Reset velocity when spawning
+        this.setVelocityY(this.speed);
+}
     die() {
         this.destroy()
     }
-    update(time) {
-        this.setVelocityY(this.speed);
-        this.rotation += this.rotationVal;
+    update() {
+        if (this.active) {
+            this.setVelocityY(this.speed);
 
-        const gameHeight = this.scene.scale.height;
-        if (this.y > gameHeight + 5) {
-            this.die();
+            if (this.y > this.scene.scale.height + 50) {
+                this.die();
+            }
         }
     }
 }

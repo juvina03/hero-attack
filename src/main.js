@@ -1,6 +1,9 @@
 import Phaser, { Scale } from 'phaser'
 
-import HeroAttackScene from './HeroAttack'
+import HeroAttackScene from './HeroAttack';
+import StartScene from './StartScene';
+import OverScene from './OverScene';
+import GameOverScene from './GameOverScene';
 
 const config = {
 	type: Phaser.AUTO,
@@ -14,7 +17,7 @@ const config = {
 			debug: true,
 		},
 	},
-	scene: [HeroAttackScene],
+	scene: [StartScene, HeroAttackScene, OverScene, GameOverScene],
 	Scale:{
 		mode: Phaser.Scale.FIT,
 		autoCenter:Phaser.Scale.CENTER_BOTH,
